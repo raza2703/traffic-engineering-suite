@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="p-5 mb-4 bg-primary text-white rounded">
+
+    <h1>Traffic Engineering Suite</h1>
+
+    <p class="lead">
+        Aplikasi Rekayasa Trafik Telekomunikasi
+    </p>
+
+    <hr>
+
+    <p>
+        Kelompok 2 - S1 Teknik Elektro
+        <br>
+        Fakultas Teknik Universitas Garut
+    </p>
+
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-6 mb-3">
+        <a href="/export-pdf"
+           class="btn btn-danger btn-lg w-100 p-4">
+
+            📄 Download Laporan PDF
+
+        </a>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <a href="/export-excel"
+           class="btn btn-success btn-lg w-100 p-4">
+
+            📊 Download Laporan Excel
+
+        </a>
+    </div>
+
+</div>
+
+<div class="row text-center">
+
+    <div class="col-md-3">
+        <div class="card border-primary">
+            <div class="card-body">
+                <h3>5</h3>
+                <p>Modul Perhitungan</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-success">
+            <div class="card-body">
+                <h3>Erlang B</h3>
+                <p>Traffic Analysis</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-warning">
+            <div class="card-body">
+                <h3>Pratt</h3>
+                <p>Optimization</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h3>Moe</h3>
+                <p>Optimization</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<br>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-secondary text-light">
+            <div class="card-body text-center">
+                <h5>Erlang B</h5>
+                <a href="/erlang" class="btn btn-primary">
+                    Buka
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-secondary text-light">
+            <div class="card-body text-center">
+                <h5>Overflow</h5>
+                <a href="/overflow" class="btn btn-success">
+                    Buka
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-secondary text-light">
+            <div class="card-body text-center">
+                <h5>Konversi Y → A</h5>
+                <a href="/konversi" class="btn btn-warning">
+                    Buka
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-secondary text-light">
+            <div class="card-body text-center">
+                <h5>Pratt</h5>
+                <a href="/pratt" class="btn btn-danger">
+                    Buka
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+       <div class="card bg-secondary text-light">
+            <div class="card-body text-center">
+                <h5>Moe</h5>
+                <a href="/moe" class="btn btn-dark">
+                    Buka
+            </a>
+        </div>
+    </div>
+
+<div class="alert alert-info mt-4">
+
+    <h5>Aplikasi Rekayasa Trafik Telekomunikasi</h5>
+
+    <p>
+        Aplikasi ini digunakan untuk membantu perhitungan
+        Erlang B, Overflow Traffic, Konversi Y→A,
+        Optimasi Pratt, dan Optimasi Moe.
+    </p>
+
+</div>
+
+{% endblock %}

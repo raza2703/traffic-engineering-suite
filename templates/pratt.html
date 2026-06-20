@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Optimasi Pratt</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Traffic (A)</label>
+        <input type="number" step="0.01"
+               name="traffic"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>C1</label>
+        <input type="number" step="0.01"
+               name="c1"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>C2</label>
+        <input type="number" step="0.01"
+               name="c2"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>C3</label>
+        <input type="number" step="0.01"
+               name="c3"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Halt</label>
+        <input type="number" step="0.01"
+               name="halt"
+               class="form-control"
+               value="0.8"
+               required>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Hitung Pratt
+    </button>
+
+</form>
+{% if result %}
+
+<hr>
+
+<div class="alert alert-success">
+
+    <h5>Hasil Optimasi Pratt</h5>
+
+    <p>
+        <strong>Target Marginal (H1):</strong>
+        {{ "%.6f"|format(result.H1) }}
+    </p>
+
+    <p>
+        <strong>Kanal Optimum:</strong>
+        {{ result.kanal_optimum }}
+    </p>
+
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>N</th>
+            <th>Blocking (BN)</th>
+            <th>Marginal Occupancy (HN)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for row in result.tabel %}
+
+        <tr>
+            <td>{{ row.N }}</td>
+            <td>{{ "%.6f"|format(row.BN) }}</td>
+            <td>{{ "%.6f"|format(row.HN) }}</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endif %}
+{% endblock %}

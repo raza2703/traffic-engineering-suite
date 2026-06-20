@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Grafik Erlang B</h2>
+
+<img
+src="{{ url_for('static',
+filename='erlang_chart.png') }}"
+class="img-fluid">
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Optimasi Moe</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Traffic (A)</label>
+        <input type="number"
+               step="0.01"
+               name="traffic"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Cost (C)</label>
+        <input type="number"
+               step="0.01"
+               name="cost"
+               class="form-control"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Revenue (W)</label>
+        <input type="number"
+               step="0.01"
+               name="revenue"
+               class="form-control"
+               required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Hitung Moe
+    </button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<div class="alert alert-success">
+
+    <h5>Hasil Optimasi Moe</h5>
+
+    <p>
+        <strong>Cost/Revenue Ratio:</strong>
+        {{ "%.6f"|format(result.ratio) }}
+    </p>
+
+    <p>
+        <strong>Kanal Optimum:</strong>
+        {{ result.optimum }}
+    </p>
+
+</div>
+
+<table class="table table-striped">
+
+    <thead>
+        <tr>
+            <th>N</th>
+            <th>F(N)</th>
+            <th>F(N+1)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for row in result.tabel %}
+
+        <tr>
+            <td>{{ row.N }}</td>
+            <td>{{ "%.6f"|format(row.FN) }}</td>
+            <td>{{ "%.6f"|format(row.FN_NEXT) }}</td>
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endif %}
+{% endblock %}

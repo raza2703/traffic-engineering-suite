@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Overflow Traffic</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label class="form-label">
+            Offered Traffic (A)
+        </label>
+
+        <input
+            type="number"
+            step="0.01"
+            name="traffic"
+            class="form-control"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">
+            Jumlah Kanal (N)
+        </label>
+
+        <input
+            type="number"
+            name="channel"
+            class="form-control"
+            required>
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary">
+        Hitung
+    </button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<div class="alert alert-success">
+
+    <h5>Hasil Perhitungan</h5>
+
+    <p>
+        <strong>Blocking Probability:</strong>
+        {{ "%.6f"|format(result.blocking) }}
+    </p>
+
+    <p>
+        <strong>Mean Overflow (M):</strong>
+        {{ "%.6f"|format(result.mean_overflow) }}
+    </p>
+
+    <p>
+        <strong>Variance Overflow (V):</strong>
+        {{ "%.6f"|format(result.variance) }}
+    </p>
+
+    <p>
+        <strong>Peakedness Factor (Z):</strong>
+        {{ "%.6f"|format(result.peakedness) }}
+    </p>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
